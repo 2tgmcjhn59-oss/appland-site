@@ -1,0 +1,58 @@
+{
+ "slug": "crane-wind-log",
+ "order": 5,
+ "code": "cw",
+ "name": "Crane Wind Log",
+ "tagline": "Anemometer reading reminders",
+ "summary": "Crane Wind Log reminds a crane operator to check the wind at a set interval through the lift day, and keeps a record of every reading on the operator's own phone.",
+ "features": [
+  "Reminders to check the wind at the interval you set, also with the phone locked",
+  "Anemometer readings in mph, knots, m/s or km/h, each stamped with the time",
+  "Your own wind limit for the lift: a reading above it is marked and needs a note",
+  "One lift day for each crane, with its operator, limit and check interval",
+  "On-time record: every check marked on time, late or missed",
+  "Hash-linked log that one tap re-checks",
+  "PDF of the lift day to share from your phone"
+ ],
+ "disclaimer": "Crane Wind Log does not measure wind and does not tell you whether a lift is safe. It compares your readings with the limit you enter; the limit and the decision to stop or continue come from the crane manufacturer, your lift plan and the competent person on site. Crane Wind Log is not affiliated with or endorsed by ASME, OSHA or any crane manufacturer.",
+ "color": "#e8a100",
+ "ios": {
+  "id": "6823710788",
+  "live": false
+ },
+ "android": {
+  "package": "com.antipov.cranewindlog",
+  "live": true
+ },
+ "price": [
+  "Free: three lift days a month.",
+  "Pro: $14.99, paid once, never renews.",
+  "Prices are US list prices; your store shows them in your own currency."
+ ],
+ "screenshots": [
+  {
+   "file": "day",
+   "alt": "See the last reading and next check"
+  },
+  {
+   "file": "reading",
+   "alt": "Log the wind from your anemometer"
+  },
+  {
+   "file": "cranes",
+   "alt": "Keep a lift day for each crane"
+  },
+  {
+   "file": "history",
+   "alt": "Verify and export each lift day"
+  }
+ ],
+ "support_email": "oleksandr@appland.com.ua",
+ "support_ios": "# Crane Wind Log — Support\n\nFor help with Crane Wind Log, or to report a problem or an idea, email oleksandr@appland.com.ua.\n\nIt helps to name your iPhone, its iOS version, and the steps that led to the problem.\n\n## Pro\n\nCrane Wind Log Pro is bought once; there is nothing to renew or cancel. On a new phone, open Pro from the top of the Cranes screen and tap Restore purchases to get it back.\n\n## Your lift days\n\nLift days, readings and notes are kept on your phone, so the developer can neither see nor recover them. The phone's own backup to iCloud or to a computer includes them when it is switched on, and restoring the phone from that backup brings them back. Removing the app removes them from the phone; export the days you need as PDF before you do.\n\n## Reminders\n\nCrane Wind Log needs notifications allowed, so that each reminder comes at its check. When they are off, the Cranes screen and the lift day say so and open the app's page in Settings.\n\nA phone holds only so many reminders ahead. With short intervals or several cranes, the reminders set can end before the lift day does: the lift day then says until when they are set. Open the app before then, and it sets the next ones.\n\n## Privacy\n\nYou can read how the app treats information from the Cranes screen, where the last card links to it, or from the Pro screen.\n",
+ "support_android": "# Crane Wind Log — Support\n\nFor help with Crane Wind Log, or to report a problem or an idea, email oleksandr@appland.com.ua.\n\nIt helps to name your phone, its Android version, and the steps that led to the problem.\n\n## Pro\n\nCrane Wind Log Pro is bought once; there is nothing to renew or cancel. On a new phone, open Pro from the top of the Cranes screen and tap Restore purchases to get it back.\n\n## Your lift days\n\nLift days, readings and notes are kept on your phone, so the developer can neither see nor recover them. The app leaves them out of the phone's backup, though on some phones a transfer to a new phone may still copy them. Removing the app removes them from the phone; export the days you need as PDF before you do.\n\n## Reminders\n\nCrane Wind Log needs notifications allowed, its Wind checks channel switched on, and Alarms & reminders allowed for the app, so that each reminder comes at its check and not late. When one of them is off, the Cranes screen and the lift day say so and open the right page of the phone's settings.\n\nA phone holds only so many reminders ahead. With short intervals or several cranes, the reminders set can end before the lift day does: the lift day then says until when they are set. Open the app before then, and it sets the next ones.\n\nForce stop in the phone's settings cancels every reminder the app has set. Open the app again to set them.\n\n## Privacy\n\nYou can read how the app treats information from the Cranes screen, where the last card links to it, or from the Pro screen.\n",
+ "privacy_ios": "# Crane Wind Log — Privacy Policy\n\nEffective 16 October 2026.\n\nCrane Wind Log is a wind-check log for crane lift days that runs on your phone. This policy says what the app does with information.\n\n## No personal data is collected\n\nThe app collects no personal data. Nothing you enter is sent to the developer or to anyone else, and nothing is shared with third parties. The app contains no analytics, no advertising, no crash reporting and no tracking.\n\n## Records stay on your device\n\nCranes, lift days, wind limits, readings, notes and the operator names you type are kept in storage on your device. They do not leave it unless you choose to export a lift day as a PDF and share it yourself through your phone's share sheet.\n\nThe phone's own backup to iCloud or to a computer, when it is switched on, includes them, as it includes other apps' data; that backup is yours, and the developer has no access to it.\n\n## No account\n\nThe app has no account and no sign-in.\n\n## Notifications\n\nWind-check reminders are local notifications, scheduled on your device. No notification server is involved.\n\n## Purchases\n\nThe Pro purchase is processed by Apple through the App Store under its own privacy policy. The app receives only whether Pro is owned, from the store on your device; it receives no payment details.\n\n## Deleting your data\n\nUninstalling the app deletes everything it has stored on your device. A backup made before then keeps its copy until that backup is replaced or deleted.\n\n## Changes\n\nIf this policy changes, the new version will be published on the app's store page and in the app.\n\n## Contact\n\nQuestions about this policy: use the developer contact shown on the app's store page.\n",
+ "privacy_android": "# Crane Wind Log — Privacy Policy\n\nEffective 16 October 2026.\n\nCrane Wind Log is a wind-check log for crane lift days that runs on your phone. This policy says what the app does with information.\n\n## No personal data is collected\n\nThe app collects no personal data. Nothing you enter is sent to the developer or to anyone else, and nothing is shared with third parties. The app contains no analytics, no advertising, no crash reporting and no tracking.\n\n## Records stay on your device\n\nCranes, lift days, wind limits, readings, notes and the operator names you type are kept in storage on your device. They do not leave it unless you choose to export a lift day as a PDF and share it yourself through your phone's share sheet.\n\nThe app leaves them out of the phone's backup, though on some phones a transfer to a new phone may still copy them.\n\n## No account\n\nThe app has no account and no sign-in.\n\n## Notifications\n\nWind-check reminders are local notifications, scheduled on your device. No notification server is involved.\n\n## Purchases\n\nThe Pro purchase is processed by Google through Google Play under its own privacy policy. The app receives only whether Pro is owned, from the store on your device; it receives no payment details.\n\n## Deleting your data\n\nUninstalling the app deletes everything it has stored on your device.\n\n## Changes\n\nIf this policy changes, the new version will be published on the app's store page and in the app.\n\n## Contact\n\nQuestions about this policy: use the developer contact shown on the app's store page.\n",
+ "source": "Apps/crane-wind-log/store (listing.json googlePlay, support-*.md, privacy-policy-*.md), read 2026-12-03; support address replaced by oleksandr@appland.com.ua on 2026-12-03 (owner decision 19:14); from then on this file, not Apps/<app>/store/*.md, owns the site texts",
+ "audience": "For crane operators and lift supervisors",
+ "price_short": "Free: three lift days a month · Pro: $14.99, paid once"
+}

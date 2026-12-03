@@ -1,0 +1,58 @@
+{
+ "slug": "conduit-bending-practice",
+ "order": 2,
+ "code": "cb",
+ "name": "Conduit Bending Practice",
+ "tagline": "Lay out bend marks, check them",
+ "summary": "Conduit bending practice for EMT: lay out the marks of offsets, three-point saddles and stub-up 90° bends and check each one to 1/16 inch.",
+ "features": [
+  "Offset bends at 10°, 22½°, 30°, 45° and 60°, with the multiplier and the shrink",
+  "Three-point saddle: the center mark and the two outer marks",
+  "Stub-up 90° with the deduct of your own bender",
+  "Every mark checked: where it goes, where you put it, how far off",
+  "The working behind every answer, with your problem's numbers",
+  "Progress for each kind of bend: problems solved and average error",
+  "Works offline, with no account"
+ ],
+ "disclaimer": "Conduit Bending Practice is a study aid. Follow your bender's instructions and your instructor. It is not affiliated with or endorsed by any bender maker, union, school or apprenticeship program.",
+ "color": "#1c5c94",
+ "ios": {
+  "id": "6828179619",
+  "live": true
+ },
+ "android": {
+  "package": "com.antipov.conduitbending",
+  "live": true
+ },
+ "price": [
+  "Free: five checks a day.",
+  "Pro: $6.99, paid once, never renews.",
+  "Prices are US list prices; your store shows them in your own currency."
+ ],
+ "screenshots": [
+  {
+   "file": "practice",
+   "alt": "Place each mark to 1/16 in"
+  },
+  {
+   "file": "result",
+   "alt": "See how far off each mark is"
+  },
+  {
+   "file": "home",
+   "alt": "Practice offsets, saddles and stub-ups"
+  },
+  {
+   "file": "progress",
+   "alt": "Track progress for each kind of bend"
+  }
+ ],
+ "support_email": "oleksandr@appland.com.ua",
+ "support_ios": "# Conduit Bending Practice — Support\n\nWrite to oleksandr@appland.com.ua with a question about Conduit Bending Practice, a fault you ran into, or something you would like the app to do.\n\nIt helps to name your iPhone model and its iOS version, and the last thing you tapped before the fault.\n\n## Pro\n\nPro is paid for once and never renews. To get it back on another iPhone, open Pro from the home screen, then tap Restore purchases.\n\n## Your practice\n\nChecked problems, your progress and your bender deducts live only on your iPhone: the developer cannot see them and cannot bring them back. If the iPhone backs itself up to iCloud or to a computer, that copy holds them as well, and an iPhone restored from it has them again. Deleting the app deletes them from the iPhone.\n\nA problem you have started but not checked waits as you left it, also after the app is closed, until you check it or leave it with ‹ Back.\n\n## Privacy\n\nThe privacy policy opens from the home screen, under Privacy, and from the Pro screen.\n",
+ "support_android": "# Conduit Bending Practice — Support\n\nWrite to oleksandr@appland.com.ua with a question about Conduit Bending Practice, a fault you ran into, or something you would like the app to do.\n\nIt helps to name your phone model and its Android version, and the last thing you tapped before the fault.\n\n## Pro\n\nPro is paid for once and never renews. To get it back on another phone, open Pro from the home screen, then tap Restore purchases.\n\n## Your practice\n\nChecked problems, your progress and your bender deducts live only on your phone: the developer cannot see them and cannot bring them back. They stay out of the phone's backup by the app's own setting, yet on some models a move to a new phone can carry them across. Deleting the app deletes them from the phone.\n\nA problem you have started but not checked waits as you left it, also after the app is closed, until you check it or leave it. ‹ Back, the phone's back button and a back swipe from the side of the screen each leave it and clear its marks.\n\n## Privacy\n\nThe privacy policy opens from the home screen, under Privacy, and from the Pro screen.\n",
+ "privacy_ios": "# Conduit Bending Practice — Privacy Policy\n\nEffective 22 October 2026.\n\nConduit Bending Practice is a study aid for laying out conduit bend marks that runs on your phone. This policy says what the app does with information.\n\n## No personal data is collected\n\nThe app collects no personal data. Nothing you enter is sent to the developer or to anyone else, and nothing is shared with third parties. The app contains no analytics, no advertising, no crash reporting and no tracking.\n\n## Your practice stays on your device\n\nThe problems you check, the marks you place, their errors and your bender's deducts are kept in storage on your device. The app sends them nowhere.\n\nThe phone's own backup to iCloud or to a computer, when it is switched on, includes them, as it includes other apps' data; that backup is yours, and the developer has no access to it.\n\n## No account\n\nThe app has no account and no sign-in.\n\n## Purchases\n\nThe Pro purchase is processed by Apple through the App Store under its own privacy policy. The app receives only whether Pro is owned, from the store on your device; it receives no payment details.\n\n## Deleting your data\n\nUninstalling the app deletes everything it has stored on your device. A backup made before then keeps its copy until that backup is replaced or deleted.\n\n## Changes\n\nIf this policy changes, the new version will be published on the app's store page and in the app.\n\n## Contact\n\nQuestions about this policy: use the developer contact shown on the app's store page.\n",
+ "privacy_android": "# Conduit Bending Practice — Privacy Policy\n\nEffective 22 October 2026.\n\nConduit Bending Practice is a study aid for laying out conduit bend marks that runs on your phone. This policy says what the app does with information.\n\n## No personal data is collected\n\nThe app collects no personal data. Nothing you enter is sent to the developer or to anyone else, and nothing is shared with third parties. The app contains no analytics, no advertising, no crash reporting and no tracking.\n\n## Your practice stays on your device\n\nThe problems you check, the marks you place, their errors and your bender's deducts are kept in storage on your device. The app sends them nowhere.\n\nThe app leaves them out of the phone's backup, though on some phones a transfer to a new phone may still copy them.\n\n## No account\n\nThe app has no account and no sign-in.\n\n## Purchases\n\nThe Pro purchase is processed by Google through Google Play under its own privacy policy. The app receives only whether Pro is owned, from the store on your device; it receives no payment details.\n\n## Deleting your data\n\nUninstalling the app deletes everything it has stored on your device.\n\n## Changes\n\nIf this policy changes, the new version will be published on the app's store page and in the app.\n\n## Contact\n\nQuestions about this policy: use the developer contact shown on the app's store page.\n",
+ "source": "Apps/conduit-bending-practice/store (listing.json googlePlay, support-*.md, privacy-policy-*.md), read 2026-12-03; support address replaced by oleksandr@appland.com.ua on 2026-12-03 (owner decision 19:14); from then on this file, not Apps/<app>/store/*.md, owns the site texts",
+ "audience": "For electrical apprentices learning to bend EMT by hand",
+ "price_short": "Free: five checks a day · Pro: $6.99, paid once"
+}

@@ -1,0 +1,59 @@
+{
+ "slug": "bar-exam-pacing-timer",
+ "order": 3,
+ "code": "bx",
+ "name": "Bar Exam Pacing Timer",
+ "tagline": "Tap each question, see drift",
+ "summary": "Bar Exam Pacing Timer keeps your pace while you work multiple-choice questions from a book or a printout, with no data connection needed.",
+ "features": [
+  "Set a block of questions and a time, and see your budget in seconds a question",
+  "One tap on Next for each question, every tap logged",
+  "Drift at every checkpoint: how many seconds ahead of or behind your pace",
+  "Pause and Undo for slips and interruptions; paused time counts for nothing",
+  "Time left, with what it leaves for each question still to go",
+  "After the block: final drift, a row for every checkpoint, your five slowest questions",
+  "Ready-made blocks at 108 seconds a question, and room for your own",
+  "History of finished blocks with your average drift"
+ ],
+ "disclaimer": "Bar Exam Pacing Timer is a study aid that times you; it brings no questions of its own. This app is not affiliated with or endorsed by a bar, an examining body, a school or a course provider, and its ready-made blocks are plain arithmetic, not official exam timings.",
+ "color": "#1f6b4f",
+ "ios": {
+  "id": "6837519916",
+  "live": true
+ },
+ "android": {
+  "package": "com.antipov.barpacing",
+  "live": false
+ },
+ "price": [
+  "Free: one block a day.",
+  "Pro: $4.99, paid once, never renews.",
+  "Prices are US list prices; your store shows them in your own currency."
+ ],
+ "screenshots": [
+  {
+   "file": "timing",
+   "alt": "Tap Next and see your drift"
+  },
+  {
+   "file": "result",
+   "alt": "See your final drift by checkpoint"
+  },
+  {
+   "file": "profiles",
+   "alt": "Choose a block or set your own"
+  },
+  {
+   "file": "history",
+   "alt": "Review the drift of past blocks"
+  }
+ ],
+ "support_email": "oleksandr@appland.com.ua",
+ "support_ios": "# Bar Exam Pacing Timer — Support\n\nQuestions, faults and wishes for Bar Exam Pacing Timer go to oleksandr@appland.com.ua.\n\nPlease include your iPhone model, its iOS version, and what you tapped just before anything went wrong.\n\n## Pro\n\nPro is a one-time purchase with nothing to renew. Changed iPhones? Tap Restore purchases on the Pro screen, reached from Home, and Pro comes back.\n\n## Your blocks\n\nYour blocks and history are kept on this iPhone alone; the developer has no copy and cannot recover them. An iCloud or computer backup of the iPhone holds them too, and restoring from it brings them back. Deleting the app removes them from the iPhone.\n\nA block you leave running keeps its clock going, even with the app closed, until you pause it, end it or finish its last question.\n\n## Privacy\n\nOpen the privacy policy from Privacy on the home screen, or from the Pro screen.\n",
+ "support_android": "# Bar Exam Pacing Timer — Support\n\nQuestions, faults and wishes for Bar Exam Pacing Timer go to oleksandr@appland.com.ua.\n\nPlease include your phone model, its Android version, and what you tapped just before anything went wrong.\n\n## Pro\n\nPro is a one-time purchase with nothing to renew. Changed phones? Tap Restore purchases on the Pro screen, reached from Home, and Pro comes back.\n\n## Your blocks\n\nYour blocks and history are kept on this phone alone; the developer has no copy and no way to restore them. Android's backup skips them because the app asks it to, though some models may still carry them over when you switch phones. Uninstalling the app removes them from the phone.\n\nA block you leave running keeps its clock going, even with the app closed, until you pause it, end it or finish its last question. Leaving the timing screen, whether by ‹ Back on the screen, the back button or a swipe from the edge, keeps the block running, and Home offers to continue it.\n\n## Privacy\n\nOpen the privacy policy from Privacy on the home screen, or from the Pro screen.\n",
+ "privacy_ios": "# Bar Exam Pacing Timer — Privacy Policy\n\nEffective 29 October 2026.\n\nBar Exam Pacing Timer is a pacing timer for timed practice questions, and it runs on your iPhone. Here is what it does, and does not do, with information.\n\n## Nothing about you is collected\n\nThe developer receives nothing from the app: no name, no contact, no usage figures and no device identifiers. It holds no advertising, no analytics, no crash reports and no tracking of any kind, and nothing is passed to other companies.\n\n## Your blocks stay on your iPhone\n\nYour block setups, the time of each tap, your pauses and your results are written to the app's own storage on the iPhone, and the app never uploads them.\n\nIf your iPhone is set to back itself up, to iCloud or to a Mac or PC, that backup copies them with everything else on the phone; it is yours, and the developer cannot open it.\n\n## Export\n\nWith Pro you can export your history as text through the share sheet. Where it goes from there is your choice; the app itself sends it nowhere.\n\n## No sign-in\n\nThere are no user accounts.\n\n## Buying Pro\n\nApple handles the Pro purchase through the App Store, under Apple's privacy policy. From the store on your iPhone the app learns only whether Pro is yours, never any payment details.\n\n## Removing your data\n\nDelete the app, and everything it stored on the iPhone goes with it. A backup made earlier still holds them until you replace or delete that backup.\n\n## Updates to this policy\n\nA changed policy is posted on the app's store page and shown in the app.\n\n## Contact\n\nFor questions about this policy, write to the developer at the address given on the app's store page.\n",
+ "privacy_android": "# Bar Exam Pacing Timer — Privacy Policy\n\nEffective 29 October 2026.\n\nBar Exam Pacing Timer is a pacing timer for timed practice questions, and it runs on your phone. Here is what it does, and does not do, with information.\n\n## Nothing about you is collected\n\nThe developer receives nothing from the app: no name, no contact, no usage figures and no device identifiers. It holds no advertising, no analytics, no crash reports and no tracking of any kind, and nothing is passed to other companies.\n\n## Your blocks stay on your phone\n\nYour block setups, the time of each tap, your pauses and your results are written to the app's own storage on the phone, and the app never uploads them.\n\nThe app opts out of Android's backup; on some phones, moving to a new phone can still carry them over.\n\n## Export\n\nWith Pro you can export your history as text through the share sheet. Where it goes from there is your choice; the app itself sends it nowhere.\n\n## No sign-in\n\nThere are no user accounts.\n\n## Buying Pro\n\nGoogle handles the Pro purchase through Google Play, under Google's privacy policy. From the store on your phone the app learns only whether Pro is yours, never any payment details.\n\n## Removing your data\n\nUninstall the app, and everything it stored on the phone goes with it.\n\n## Updates to this policy\n\nA changed policy is posted on the app's store page and shown in the app.\n\n## Contact\n\nFor questions about this policy, write to the developer at the address given on the app's store page.\n",
+ "source": "Apps/bar-exam-pacing-timer/store (listing.json googlePlay, support-*.md, privacy-policy-*.md), read 2026-12-03; support address replaced by oleksandr@appland.com.ua on 2026-12-03 (owner decision 19:14); from then on this file, not Apps/<app>/store/*.md, owns the site texts",
+ "audience": "For bar exam candidates working timed multiple-choice sets",
+ "price_short": "Free: one block a day · Pro: $4.99, paid once"
+}

@@ -1,0 +1,54 @@
+{
+ "slug": "dual-given-log",
+ "order": 4,
+ "code": "dg",
+ "name": "Dual Given Log",
+ "tagline": "Flight instructor block times",
+ "summary": "Dual Given Log keeps the dual instruction a flight instructor gives as two stamps from the phone's clock, block off and block on, so that the hours of every lesson come from the moment the aircraft moved and the moment it stopped.",
+ "features": [
+  "Dual given worked out from block off to block on, in hours and minutes and in tenths",
+  "Block off and block on stamped with one tap each, nothing typed on the ramp",
+  "A reminder at the planned block off, and reminders for block on after the planned length",
+  "One record for each student, with the aircraft and the planned length of every lesson",
+  "Total dual given for each student, kept up to date",
+  "Hash-chained entries the phone checks again in one tap",
+  "PDF of a lesson with a line for your signature, shared from your phone"
+ ],
+ "disclaimer": "Dual Given Log records block times. The logbook entries and endorsements your rules call for stay yours and your student's, and the app does not say whether a lesson meets any requirement. Neither the FAA nor any flight school is affiliated with Dual Given Log or endorses it.",
+ "color": "#8a4470",
+ "ios": {
+  "id": "6839811221",
+  "live": true
+ },
+ "android": {
+  "package": "com.antipov.dualgivenlog",
+  "live": false
+ },
+ "price": [
+  "Free: three lessons a month.",
+  "Pro: $19.99, paid once, never renews.",
+  "Prices are US list prices; your store shows them in your own currency."
+ ],
+ "screenshots": [
+  {
+   "file": "lesson",
+   "alt": "Stamp block off and block on"
+  },
+  {
+   "file": "students",
+   "alt": "Keep a lesson record for each student"
+  },
+  {
+   "file": "history",
+   "alt": "Dual time, verified and exported"
+  }
+ ],
+ "support_email": "oleksandr@appland.com.ua",
+ "support_ios": "# Dual Given Log — Support\n\nDual Given Log takes questions, fault reports and ideas by email: oleksandr@appland.com.ua.\n\nA report helps most when it names the iPhone model, its iOS release and the steps that led up to the fault.\n\n## Pro\n\nDual Given Log Pro is bought once and never renews. To bring it to a second iPhone, choose Restore purchases on the Pro screen, which opens from the top of the Students screen.\n\n## Your lessons\n\nLessons are stored on the iPhone alone, out of the developer's sight and reach. An iPhone backup, to iCloud or to a computer, takes them along for as long as it is turned on. An iPhone restored from that backup has them again. Uninstalling the app erases them, so export any lesson you need as a PDF beforehand.\n\n## Reminders\n\nAllow notifications for Dual Given Log, so that the block off and block on reminders arrive. If they are not allowed, the Students screen and the lesson screen say so and take you to the app's page in Settings.\n\nAn iPhone keeps a limited number of reminders waiting. With many lessons open, the lesson screen says until when they reach; open the app before then to set more.\n\n## Privacy\n\nHow the app treats information is on the Privacy Policy screen, linked from the last card of the Students screen and from the Pro screen.\n",
+ "support_android": "# Dual Given Log — Support\n\nDual Given Log takes questions, fault reports and ideas by email: oleksandr@appland.com.ua.\n\nA report helps most when it names the phone model, its Android release and the steps that led up to the fault.\n\n## Pro\n\nDual Given Log Pro is bought once and never renews. To bring it to a second phone, choose Restore purchases on the Pro screen, which opens from the top of the Students screen.\n\n## Your lessons\n\nLessons are stored on the phone alone, out of the developer's sight and reach. Android's backup leaves them out by the app's own setting, though a transfer between phones may still copy them on some models. Uninstalling the app erases them, so export any lesson you need as a PDF beforehand.\n\n## Reminders\n\nAllow notifications for Dual Given Log, keep its Block times channel on, and allow Alarms & reminders for it, so that each reminder arrives on time. If one of them is off, the Students screen and the lesson screen say so and take you to the matching page in the phone's settings.\n\nA phone keeps a limited number of reminders waiting. With many lessons open, the lesson screen says until when they reach; open the app before then to set more.\n\nForce stop in the phone's settings removes the reminders the app has set. Opening the app sets them again.\n\n## Privacy\n\nHow the app treats information is on the Privacy Policy screen, linked from the last card of the Students screen and from the Pro screen.\n",
+ "privacy_ios": "# Dual Given Log — Privacy Policy\n\nEffective 23 November 2026.\n\nDual Given Log is a record of the dual instruction a flight instructor gives, kept on the instructor's iPhone. This page explains what happens to the information you put in it.\n\n## Nothing about you is gathered\n\nThe app gathers no personal data. What you type is not sent to the developer, is not passed to any third party, and is not used to show advertising. There is no analytics, no crash reporting and no tracking of any kind in the app.\n\n## Your lessons stay on your iPhone\n\nStudent names, your name and certificate number, aircraft, planned times, block off and block on times and the record's hashes are stored on your iPhone only. They leave it when you export a lesson as a PDF and send it on yourself through the share sheet, and in no other way.\n\nAn iPhone backup, to iCloud or to a computer, takes them along for as long as it is turned on. Only you can open such a backup; it never passes through the developer.\n\n## Accounts\n\nThe app asks for no account, no email and no password.\n\n## Reminders\n\nThe block off and block on reminders are local notifications that your iPhone schedules for itself. No notification server takes part.\n\n## Paying for Pro\n\nThe App Store takes the payment for Pro, and Apple's privacy policy covers that step. All the app hears back is whether Pro is owned; it never sees a card or a payment detail.\n\n## Erasing the record\n\nUninstalling the app erases every lesson it kept on your iPhone. An older backup still carries the lessons it took until you overwrite it or remove it.\n\n## Revisions\n\nA revised version of this page would go up on the store page and inside the app at the same time.\n\n## Contact\n\nAsk about anything on this page through the developer email that the store page lists.\n",
+ "privacy_android": "# Dual Given Log — Privacy Policy\n\nEffective 23 November 2026.\n\nDual Given Log is a record of the dual instruction a flight instructor gives, kept on the instructor's phone. This page explains what happens to the information you put in it.\n\n## Nothing about you is gathered\n\nThe app gathers no personal data. What you type is not sent to the developer, is not passed to any third party, and is not used to show advertising. There is no analytics, no crash reporting and no tracking of any kind in the app.\n\n## Your lessons stay on your phone\n\nStudent names, your name and certificate number, aircraft, planned times, block off and block on times and the record's hashes are stored on your phone only. They leave it when you export a lesson as a PDF and send it on yourself through the share sheet, and in no other way.\n\nAndroid's backup leaves them out by the app's own setting, though a transfer between phones may still copy them on some models.\n\n## Accounts\n\nThe app asks for no account, no email and no password.\n\n## Reminders\n\nThe block off and block on reminders are local notifications that your phone schedules for itself. No notification server takes part.\n\n## Paying for Pro\n\nGoogle Play takes the payment for Pro, and Google's privacy policy covers that step. All the app hears back is whether Pro is owned; it never sees a card or a payment detail.\n\n## Erasing the record\n\nUninstalling the app erases every lesson it kept on your phone.\n\n## Revisions\n\nA revised version of this page would go up on the store page and inside the app at the same time.\n\n## Contact\n\nAsk about anything on this page through the developer email that the store page lists.\n",
+ "source": "Apps/dual-given-log/store (listing.json googlePlay, support-*.md, privacy-policy-*.md), read 2026-12-03; support address replaced by oleksandr@appland.com.ua on 2026-12-03 (owner decision 19:14); from then on this file, not Apps/<app>/store/*.md, owns the site texts",
+ "audience": "For flight instructors who log the dual they give",
+ "price_short": "Free: three lessons a month · Pro: $19.99, paid once"
+}

@@ -1,0 +1,54 @@
+{
+ "slug": "forklift-check",
+ "order": 1,
+ "code": "fc",
+ "name": "Forklift Check",
+ "tagline": "Pre-shift truck inspections",
+ "summary": "Forklift Check is a pre-shift inspection log for powered industrial trucks, kept on the operator's own phone.",
+ "features": [
+  "Pre-shift checklist for each forklift, by power type: gas, LPG, diesel or electric",
+  "Mark each item pass, fail or N/A, with a note on anything that fails",
+  "Answers kept as you go, so a closed app does not lose the inspection",
+  "Shift reminders for each truck and weekday",
+  "Tamper-evident record: every saved inspection linked by a SHA-256 hash",
+  "PDF of one inspection or a truck's month, to share from your phone",
+  "Works offline in the warehouse, with no account"
+ ],
+ "disclaimer": "Forklift Check is not affiliated with or endorsed by OSHA. Using it does not by itself make an operation compliant with any regulation.",
+ "color": "#e8a100",
+ "ios": {
+  "id": "6819357172",
+  "live": true
+ },
+ "android": {
+  "package": "com.antipov.forkliftcheck",
+  "live": true
+ },
+ "price": [
+  "Free: five inspections a month.",
+  "Pro: $6.99 a month or $49.99 a year, an auto-renewing subscription you can cancel in your store account.",
+  "Prices are US list prices; your store shows them in your own currency."
+ ],
+ "screenshots": [
+  {
+   "file": "inspection",
+   "alt": "Mark items pass, fail or N/A"
+  },
+  {
+   "file": "trucks",
+   "alt": "Pick a truck to inspect"
+  },
+  {
+   "file": "history",
+   "alt": "Verify and export a month"
+  }
+ ],
+ "support_email": "oleksandr@appland.com.ua",
+ "support_ios": "# Forklift Check — Support\n\nQuestions, problems and feedback about Forklift Check: write to oleksandr@appland.com.ua.\n\nPlease say which iPhone or iPad and which iOS version you use, and what you did just before the problem.\n\n## Subscriptions\n\nForklift Check Pro is an auto-renewing subscription, monthly or yearly. You manage or cancel it in your Apple Account settings, under Subscriptions. To get Pro back on a new phone, tap Pro at the top of the Trucks screen, then Restore purchases.\n\n## Your records\n\nInspection records live on your phone, so the developer cannot see or recover them. iCloud Backup or a backup to a computer includes them while it is on, and a phone restored from that backup gets them back. Uninstalling the app deletes them from the phone: export the records you need as PDF first. An inspection you have started is kept on the phone as you go, until you submit it or discard it; so is a truck you are adding or editing, until you save it or go Back.\n\n## Reminders\n\nShift reminders are set about a week ahead, and the app sets no more than 60 of them, so with many trucks and shifts they end sooner. The Trucks screen names the last shift they cover, and each time you open the app it sets them a week ahead again.\n\n## Privacy\n\nThe privacy policy is in the app: Privacy Policy at the bottom of the Trucks screen, and on the Pro screen.\n",
+ "support_android": "# Forklift Check — Support\n\nQuestions, problems and feedback about Forklift Check: write to oleksandr@appland.com.ua.\n\nPlease say which phone and which Android version you use, and what you did just before the problem.\n\n## Subscriptions\n\nForklift Check Pro is an auto-renewing subscription, monthly or yearly. You manage or cancel it in Google Play, under Payments & subscriptions. To get Pro back on a new phone, tap Pro at the top of the Trucks screen, then Restore purchases.\n\n## Your records\n\nInspection records live on your phone, so the developer cannot see or recover them. The app keeps them out of the phone's backup; some phones may still copy them when you move to a new phone. Uninstalling the app deletes them from the phone: export the records you need as PDF first. An inspection you have started is kept on the phone as you go, until you submit it or discard it; so is a truck you are adding or editing, until you save it or go Back.\n\n## Reminders\n\nShift reminders are set about a week ahead, and the app sets no more than 400 of them, so with very many trucks and shifts they end sooner. The Trucks screen names the last shift they cover, and each time you open the app it sets them a week ahead again. Stopping the app with Force stop in Settings cancels them until it is opened again.\n\n## Privacy\n\nThe privacy policy is in the app: Privacy Policy at the bottom of the Trucks screen, and on the Pro screen.\n",
+ "privacy_ios": "# Forklift Check — Privacy Policy\n\nEffective 16 October 2026.\n\nForklift Check is a pre-shift forklift inspection log that runs on your phone. This policy says what the app does with information.\n\n## No personal data is collected\n\nThe app collects no personal data. Nothing you enter is sent to the developer or to anyone else, and nothing is shared with third parties. The app contains no analytics, no advertising, no crash reporting and no tracking.\n\n## Inspection records stay on your device\n\nTrucks, shift times and inspection records, including the operator names you type, are kept in storage on your device. They do not leave it unless you choose to export a record as a PDF and share it yourself through your phone's share sheet.\n\niCloud Backup or a backup to a computer, while it is on, includes them along with other apps' data; that backup is yours, and the developer has no access to it.\n\n## No account\n\nThe app has no account and no sign-in.\n\n## Notifications\n\nShift reminders are local notifications, scheduled on your device. No notification server is involved.\n\n## Purchases\n\nSubscriptions are processed by Apple through the App Store under its own privacy policy. The app receives only the status of your subscription from the store on your device; it receives no payment details.\n\n## Deleting your data\n\nUninstalling the app deletes everything it has stored on your device. A backup made before then keeps its copy until that backup is replaced or deleted.\n\n## Changes\n\nIf this policy changes, the new version will be published on the app's store page and in the app.\n\n## Contact\n\nQuestions about this policy: use the developer contact shown on the app's store page.\n",
+ "privacy_android": "# Forklift Check — Privacy Policy\n\nEffective 16 October 2026.\n\nForklift Check is a pre-shift forklift inspection log that runs on your phone. This policy says what the app does with information.\n\n## No personal data is collected\n\nThe app collects no personal data. Nothing you enter is sent to the developer or to anyone else, and nothing is shared with third parties. The app contains no analytics, no advertising, no crash reporting and no tracking.\n\n## Inspection records stay on your device\n\nTrucks, shift times and inspection records, including the operator names you type, are kept in storage on your device. They do not leave it unless you choose to export a record as a PDF and share it yourself through your phone's share sheet.\n\nThe app keeps them out of the phone's backup, though some phones may still copy them when you move to a new phone.\n\n## No account\n\nThe app has no account and no sign-in.\n\n## Notifications\n\nShift reminders are local notifications, scheduled on your device. No notification server is involved.\n\n## Purchases\n\nSubscriptions are processed by Google through Google Play under its own privacy policy. The app receives only the status of your subscription from the store on your device; it receives no payment details.\n\n## Deleting your data\n\nUninstalling the app deletes everything it has stored on your device.\n\n## Changes\n\nIf this policy changes, the new version will be published on the app's store page and in the app.\n\n## Contact\n\nQuestions about this policy: use the developer contact shown on the app's store page.\n",
+ "source": "Apps/forklift-check/store (listing.json googlePlay, support-*.md, privacy-policy-*.md), read 2026-12-03; support address replaced by oleksandr@appland.com.ua on 2026-12-03 (owner decision 19:14); from then on this file, not Apps/<app>/store/*.md, owns the site texts",
+ "audience": "For forklift operators and the people who check their inspections",
+ "price_short": "Free: five inspections a month · Pro: $6.99 a month or $49.99 a year"
+}
