@@ -18,6 +18,10 @@ When an app goes live in a store, set `ios.live` or `android.live` to `true` and
 
 Button text colour is chosen per app colour (white or near-black), so its contrast is at least 4.5:1.
 
+## Look
+
+Inspection tags: each app is a tag in its own colour. Barlow and Barlow Semi Condensed are self-hosted in `fonts/` under the SIL Open Font License (`fonts/OFL.txt`), so the site loads nothing from other hosts. Design canvas: AppLand — дизайн сайту (claude.ai artifact).
+
 ## Store links and letters
 
 Store buttons carry `ct=site-<code>` (App Store, provider token 129557527) and `utm_campaign=site-<code>` (Google Play).

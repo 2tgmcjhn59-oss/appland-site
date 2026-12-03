@@ -144,6 +144,18 @@ LEGAL = ("Apple and the Apple logo are trademarks of Apple Inc., registered in t
          "App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.")
 
 
+MARK = ('<svg viewBox="0 0 30 38" aria-hidden="true"><path d="M4 8 L15 1 L26 8 L26 35 Q26 37 24 37 L6 37 Q4 37 4 35 Z" fill="#17191c"/>'
+        '<circle cx="15" cy="9" r="3.2" fill="#f6f5f1"/><rect x="4" y="16" width="22" height="5" fill="#e8a100"/></svg>')
+ICON_OFFLINE = ('<svg viewBox="0 0 24 24" fill="none" stroke="#17191c" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">'
+                '<path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><path d="M3 3l18 18"/></svg>')
+ICON_NOACCOUNT = ('<svg viewBox="0 0 24 24" fill="none" stroke="#17191c" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">'
+                  '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/></svg>')
+ICON_PHONE = ('<svg viewBox="0 0 24 24" fill="none" stroke="#17191c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+              '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 6h4"/><path d="M9.5 14l2 2 3.5-4"/></svg>')
+TAG_POSE = [("-3deg", "2.1rem"), ("2deg", "3.6rem"), ("-1.5deg", "1.5rem"), ("3deg", "3rem"), ("-2deg", "1.9rem"),
+            ("1.5deg", "2.6rem"), ("-2.5deg", "3.3rem"), ("2.5deg", "1.7rem")]
+
+
 def page(title, desc, body, path, image=None, extra_head="", tail=""):
     og_img = f'<meta property="og:image" content="{SITE}/{image}">' if image else ""
     return f"""<!doctype html>
@@ -160,18 +172,21 @@ def page(title, desc, body, path, image=None, extra_head="", tail=""):
 <meta property="og:url" content="{SITE}/{path}">
 {og_img}
 <link rel="icon" href="{FAVICON}">
+<link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{CSS_FILE}">
 {extra_head}
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="./">AppLand</a><a class="navlink" href="./#trainers">For trainers</a></div></header>
-<main class="wrap">
+<header class="top"><div class="wrap"><a class="brand" href="./">{MARK}AppLand</a>
+<nav aria-label="Main"><a href="./#apps">Apps</a><a href="./#trainers">For trainers</a></nav></div></header>
+<main>
 {body}
 </main>
 <footer class="foot"><div class="wrap">
 <p>AppLand · Oleksandr Antipov, independent app developer · Kyiv, Ukraine · {STUDIO_MAIL}</p>
 <p>This site sets no cookies and runs no analytics. Store links carry a campaign tag, so the stores can tell which page or letter led to a download; nothing else is collected.</p>
-<p class="small">© 2026 Oleksandr Antipov. {LEGAL}</p>
+<p class="legal">© 2026 Oleksandr Antipov. {LEGAL} Barlow typeface under the SIL Open Font License.</p>
 </div></footer>
 {tail}
 </body>
@@ -180,14 +195,13 @@ def page(title, desc, body, path, image=None, extra_head="", tail=""):
 
 
 def store_row(app):
-    """Live stores as buttons, App Store first when live; a store that is not live yet is one line of text."""
     code, fg = app["code"], on_color(app["color"])[0]
     st = f'style="background:{app["color"]};color:{fg};border-color:{app["color"]}"'
     live, soon = [], []
     if app["ios"].get("live"):
         if BADGE_IOS:
             live.append(f'<a class="badge" data-store="ios" href="{esc(ios_link(app, "site-" + code))}">'
-                        f'<img src="img/{BADGE_IOS}" alt="Download {esc(app["name"])} on the App Store" width="144" height="48"></a>')
+                        f'<img src="img/{BADGE_IOS}" alt="Download {esc(app["name"])} on the App Store" width="150" height="50"></a>')
         else:
             live.append(f'<a class="btn store" data-store="ios" {st} href="{esc(ios_link(app, "site-" + code))}">'
                         f'Download on the App Store<span>iPhone</span></a>')
@@ -196,15 +210,19 @@ def store_row(app):
     if app["android"].get("live"):
         if BADGE_PLAY:
             live.append(f'<a class="badge play" data-store="play" href="{esc(play_link(app, "site-" + code))}">'
-                        f'<img src="img/{BADGE_PLAY}" alt="Get {esc(app["name"])} on Google Play" width="186" height="72"></a>')
+                        f'<img src="img/{BADGE_PLAY}" alt="Get {esc(app["name"])} on Google Play" width="194" height="75"></a>')
         else:
             live.append(f'<a class="btn store" data-store="play" {st} href="{esc(play_link(app, "site-" + code))}">'
                         f'Get it on Google Play<span>Android</span></a>')
     else:
         soon.append("Android version coming soon to Google Play.")
-    out = '<div class="stores">' + "".join(live) + "</div>"
-    out += "".join(f'<p class="soon">{esc(s)}</p>' for s in soon)
-    return out
+    return ('<div class="stores">' + "".join(live) + "</div>" + "".join(f'<p class="soon">{esc(s)}</p>' for s in soon))
+
+
+def chips(app):
+    i, d = app["ios"].get("live"), app["android"].get("live")
+    return (f'<span class="chip {"on" if i else "off"}">{"iPhone" if i else "iPhone soon"}</span>'
+            f'<span class="chip {"on" if d else "off"}">{"Android" if d else "Android soon"}</span>')
 
 
 def platforms(app):
@@ -216,52 +234,65 @@ def primary_platform(app):
     return "ios" if app["ios"].get("live") else "android"
 
 
+def check_icon(color):
+    fg = on_color(color)[0]
+    return (f'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="{color}"/>'
+            f'<path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="{fg}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+
 def app_page(app):
-    s, name = app["slug"], app["name"]
+    s, name, col = app["slug"], app["name"], app["color"]
+    fg = on_color(col)[0]
     prim = primary_platform(app)
-    sup_prim = sections(app[f"support_{prim}"])
-    data_title, data_body = next(((t, b) for t, b in sup_prim if t.lower().startswith("your ")), ("", ""))
+    data_title, data_body = next(((t, b) for t, b in sections(app[f"support_{prim}"]) if t.lower().startswith("your ")), ("", ""))
+    first = app["screenshots"][0]
     shots = "".join(
         f'<figure><a href="img/{s}-{sh["file"]}.jpg"><img src="img/{s}-{sh["file"]}.jpg" alt="{esc(sh["alt"])}" '
-        f'width="480" height="1043"></a><figcaption>{esc(sh["alt"])}</figcaption></figure>'
+        f'width="480" height="1043" loading="lazy"></a><figcaption>{esc(sh["alt"])}</figcaption></figure>'
         for sh in app["screenshots"])
-    feats = "".join(f"<li>{esc(f)}</li>" for f in app["features"])
-    discl = []
+    feats = "".join(f"<li>{check_icon(col)}<span>{esc(f)}</span></li>" for f in app["features"])
+    helps = []
     for plat, label in (("ios", "iPhone"), ("android", "Android")):
         if not app[plat].get("live"):
             continue
         keep = [(t, b) for t, b in sections(app[f"support_{plat}"])
                 if t and t.lower() != "privacy" and not (plat == prim and t.lower().startswith("your "))]
         body = "\n".join(f"## {t}\n{b}" for t, b in keep)
-        discl.append(f'<details><summary>More help on {label}</summary><div class="doc">'
+        helps.append(f'<details><summary>More help on {label}</summary><div class="doc">'
                      f'{md(body, suffix=" (" + label + ")")}</div></details>')
-    terms = (f'<li><a href="{APPLE_EULA}">Terms of use on iPhone (Apple standard licence)</a></li>'
+    terms = (f'<a class="doc" href="{APPLE_EULA}">Terms of use on iPhone (Apple standard licence)</a>'
              if app["ios"].get("live") else "")
     subj = q(f"{name} for a class or crew")
     body_txt = q("School or company:\nHow many people:\niPhone or Android:\n")
-    fg = on_color(app["color"])[0]
+    price = "".join(f"<p>{esc(x)}</p>" for x in app["price"] if not x.startswith("Prices are"))
     body = f"""
-<p class="back"><a href="./">‹ All apps</a></p>
-<section class="hero" style="background:{tint(app['color'])};border-color:{app['color']}">
-<img class="icon" src="img/{s}-icon.png" alt="" width="112" height="112">
-<div class="htext"><h1>{esc(name)}</h1><p class="tag">{esc(app['tagline'])}</p><p class="aud">{esc(app['audience'])}.</p></div>
-</section>
+<div class="wrap back"><a href="./">‹ All apps</a></div>
+<section class="wrap apphero">
+<div class="panel"><div class="panelband" style="background:{col}"><div class="hole"></div></div>
+<div class="panelbody">
+<div class="ident"><img src="img/{s}-icon.png" alt="" width="96" height="96"><div><h1>{esc(name)}</h1><p class="tagline">{esc(app['tagline'])}</p></div></div>
+<p class="audience">{esc(app['audience'])}.</p>
 {store_row(app)}
 <p class="pshort">{esc(app['price_short'])}</p>
-<section class="about"><p class="lead">{esc(app['summary'])}</p><ul class="feats">{feats}</ul></section>
-<section><h2>Screens</h2><div class="shots">{shots}</div></section>
-<section class="data"><h2>{esc(data_title or "Your data")}</h2>{md(data_body)}</section>
-<section class="price"><h2>Price</h2>{"".join(f"<p>{esc(x)}</p>" for x in app['price'])}
+</div></div>
+<div class="phone"><img src="img/{s}-{first['file']}.jpg" alt="{esc(first['alt'])}" width="480" height="1043"></div>
+</section>
+<section class="wrap does"><div><h2>What it does</h2><p class="lead">{esc(app['summary'])}</p></div><ul class="feats">{feats}</ul></section>
+<section class="wrap screens"><h2>Screens</h2><div class="shots">{shots}</div></section>
+<section class="wrap trio">
+<div class="box"><h2>{esc(data_title or "Your data")}</h2>{md(data_body)}</div>
+<div class="box"><h2>Price</h2>{price}
 <p>Each person buys Pro in their own App Store or Google Play account; there is no company billing.</p>
-<p class="small">{esc(app['disclaimer'])}</p></section>
-<section class="trainers"><h2>Training a class or a crew?</h2>
+<p class="small">Prices are US list prices; your store shows them in your own currency. {esc(app['disclaimer'])}</p></div>
+<div class="box dark" id="trainers"><h2>Training a class or a crew?</h2>
 <p>Write with your school or company, how many people, and whether they use iPhone or Android. I answer in English from Kyiv (UTC+2).</p>
-<p><a class="btn" style="background:{app['color']};border-color:{app['color']};color:{fg}" href="mailto:{STUDIO_MAIL}?subject={subj}&amp;body={body_txt}">Write about {esc(name)} for your class</a></p></section>
-<section id="support"><h2>Support</h2>
+<a class="btn" style="background:{col};border-color:{col};color:{fg}" href="mailto:{STUDIO_MAIL}?subject={subj}&amp;body={body_txt}">Write about {esc(name)} for your class</a></div>
+</section>
+<section class="wrap support" id="support"><h2>Support</h2>
 <p>Questions, problems and ideas about {esc(name)} go to {esc(app['support_email'])}.</p>
-<p><a class="btn ghost" href="mailto:{esc(app['support_email'])}?subject={q(name + ' support')}">Email support</a></p>
-<ul class="doclinks"><li><a href="{s}-privacy.html">Privacy policy</a></li>{terms}</ul>
-{"".join(discl)}
+<div class="links"><a class="btn line" href="mailto:{esc(app['support_email'])}?subject={q(name + ' support')}">Email support</a>
+<a class="doc" href="{s}-privacy.html">Privacy policy</a>{terms}</div>
+<div class="helps">{"".join(helps)}</div>
 </section>
 """
     return page(f"{name} — {app['tagline']}", f"{app['audience']}. {app['summary']}", body, s,
@@ -272,44 +303,49 @@ def privacy_page(app):
     s = app["slug"]
     parts = ""
     for plat, label in (("ios", "On iPhone (App Store)"), ("android", "On Android (Google Play)")):
-        parts += f'<section class="doc"><h2>{label}</h2>{md(app["privacy_" + plat])}</section>'
+        parts += f'<section><h2>{label}</h2>{md(app["privacy_" + plat])}</section>'
     body = f"""
-<p class="back"><a href="{s}.html">‹ {esc(app['name'])}</a></p>
-<h1>{esc(app['name'])} — Privacy Policy</h1>
-{parts}
+<div class="wrap back"><a href="{s}.html">‹ {esc(app['name'])}</a></div>
+<div class="wrap policy"><h1>{esc(app['name'])} — Privacy Policy</h1>
+{parts}</div>
 """
     return page(f"{app['name']} — Privacy Policy", f"How {app['name']} treats your information.", body, f"{s}-privacy")
 
 
 def index_page(apps):
-    cards = ""
-    for a in apps:
-        cards += (f'<li><a class="card" href="{a["slug"]}.html" style="border-top-color:{a["color"]}">'
-                  f'<img src="img/{a["slug"]}-icon.png" alt="" width="72" height="72">'
-                  f'<h3 class="cname">{esc(a["name"])}</h3>'
-                  f'<span class="caud">{esc(a["audience"])}</span>'
-                  f'<span class="cplat">{platforms(a)} <span aria-hidden="true">›</span></span></a></li>')
-    cards += ('<li><a class="card contact" href="#trainers"><h3 class="cname">Training a class or a crew?</h3>'
-              '<span class="caud">Tell me who your people are and which app fits them.</span>'
-              '<span class="cplat">Write to me <span aria-hidden="true">›</span></span></a></li>')
-    icons = "".join(f'<img src="img/{a["slug"]}-icon.png" alt="" width="56" height="56">' for a in apps)
+    tags, cards = "", ""
+    for n, a in enumerate(apps):
+        rot, cord = TAG_POSE[n % len(TAG_POSE)]
+        short = a.get("short") or a["name"]
+        tags += (f'<a class="tag" href="{a["slug"]}.html" style="transform:rotate({rot})" tabindex="-1" aria-hidden="true">'
+                 f'<div class="cord" style="height:{cord}"></div><div class="tagcard"><div class="tagband" style="background:{a["color"]}"><div class="hole"></div></div>'
+                 f'<div class="tagbody"><img src="img/{a["slug"]}-icon.png" alt="" width="52" height="52"><span>{esc(short)}</span></div></div></a>')
+        cards += (f'<li><a class="card" href="{a["slug"]}.html"><div class="cardband" style="background:{a["color"]}"><div class="hole"></div></div>'
+                  f'<div class="cardbody"><div class="cardhead"><img src="img/{a["slug"]}-icon.png" alt="" width="60" height="60"><h3>{esc(a["name"])}</h3></div>'
+                  f'<p class="aud">{esc(a["audience"])}</p><div class="chips">{chips(a)}<span class="more">View <span aria-hidden="true">›</span></span></div></div></a></li>')
+    cards += ('<li><a class="card dark" href="#trainers"><h3>Training a class or a crew?</h3>'
+              '<p>Tell me who your people are and which app fits them.</p><span class="more">Write to me <span aria-hidden="true">›</span></span></a></li>')
     subj = q("AppLand for a class or crew")
     body_txt = q("School or company:\nWhich app:\nHow many people:\niPhone or Android:\n")
     body = f"""
-<section class="intro">
-<div><h1>Offline phone apps, each built for one job</h1>
-<p class="lead">Forklift checks, crane wind logs, conduit bending practice, bar exam pacing and flight instructor dual time.
-Each app works without a signal, asks for no account and keeps what you enter on your phone.</p></div>
-<div class="iconrow" aria-hidden="true">{icons}</div>
+<section class="wrap hero">
+<div class="hero-text"><h1>Offline phone apps, each built for one job.</h1>
+<p class="lead">Forklift checks, crane wind logs, conduit bending practice, bar exam pacing and flight instructor dual time. Each one works without a signal, asks for no account and keeps what you enter on your phone.</p>
+<div class="actions"><a class="btn" href="#apps">See the apps</a><a class="btn line" href="#trainers">Training a class or a crew?</a></div></div>
+<div class="rail"><div class="bar"></div><div class="tags">{tags}</div></div>
 </section>
-<section><h2>Apps</h2><ul class="cards">{cards}</ul></section>
-<section class="who"><h2>Who makes these</h2>
+<section class="wrap apps" id="apps"><h2>Apps</h2><ul class="cards">{cards}</ul></section>
+<section class="wrap"><div class="principles">
+<div>{ICON_OFFLINE}<h3>Works with no signal</h3><p>Warehouses, basements, ramps and job sites: every check and every timer runs on the phone itself.</p></div>
+<div>{ICON_NOACCOUNT}<h3>No account to make</h3><p>Install and start. There is no sign-in, no email to hand over and no ads.</p></div>
+<div>{ICON_PHONE}<h3>Your records stay with you</h3><p>What you enter is kept on your phone; export a PDF when someone else needs a copy.</p></div>
+</div></section>
+<section class="wrap who"><h2>Who makes these</h2>
 <p>AppLand is Oleksandr Antipov, an independent app developer in Kyiv, Ukraine. The App Store lists the developer as Oleksandr Antipov, Google Play as Olexandr.Ant.</p>
-<p>Every app here does one job, runs offline and shows no ads. Its privacy policy and support notes are on its page.</p></section>
-<section id="trainers" class="trainers"><h2>For trainers, schools and companies</h2>
-<p>If one of these apps could help the people you train or manage, write with your school or company, how many people, and whether they use iPhone or Android. I answer in English from Kyiv (UTC+2).</p>
-<p><a class="btn" href="mailto:{STUDIO_MAIL}?subject={subj}&amp;body={body_txt}">Email {STUDIO_MAIL}</a></p>
-</section>
+<p>Every app here does one job and shows no ads. Its privacy policy and support notes are on its page.</p></section>
+<section class="band" id="trainers"><div class="wrap"><div class="txt"><h2>For trainers, schools and companies</h2>
+<p>If one of these apps could help the people you train or manage, write with your school or company, how many people, and whether they use iPhone or Android. I answer in English from Kyiv (UTC+2).</p></div>
+<a class="btn light" href="mailto:{STUDIO_MAIL}?subject={subj}&amp;body={body_txt}">Email {STUDIO_MAIL}</a></div></section>
 """
     return page("AppLand — offline phone apps for one job each",
                 "Offline phone apps for forklift inspections, crane wind checks, conduit bending practice, "
@@ -317,7 +353,7 @@ Each app works without a signal, asks for no account and keeps what you enter on
 
 
 def not_found():
-    body = '<h1>Page not found</h1><p>The page you asked for is not here.</p><p><a class="btn" href="./">Go to all apps</a></p>'
+    body = '<div class="wrap" style="padding-top:3rem"><h1>Page not found</h1><p style="margin:1rem 0 1.5rem">The page you asked for is not here.</p><a class="btn" href="./">Go to all apps</a></div>'
     return page("Page not found — AppLand", "Page not found.", body, "404.html", extra_head='<base href="/">')
 
 
