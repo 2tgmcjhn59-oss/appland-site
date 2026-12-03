@@ -156,12 +156,13 @@ TAG_POSE = [("-3deg", "2.1rem"), ("2deg", "3.6rem"), ("-1.5deg", "1.5rem"), ("3d
             ("1.5deg", "2.6rem"), ("-2.5deg", "3.3rem"), ("2.5deg", "1.7rem")]
 
 
-def page(title, desc, body, path, image=None, extra_head="", tail=""):
+def page(title, desc, body, path, image=None, extra_head="", tail="", base=""):
     og_img = f'<meta property="og:image" content="{SITE}/{image}">' if image else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+{base}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
@@ -352,9 +353,41 @@ def index_page(apps):
                 "bar exam pacing and flight instructor dual time.", body, "")
 
 
-def not_found():
-    body = '<div class="wrap" style="padding-top:3rem"><h1>Page not found</h1><p style="margin:1rem 0 1.5rem">The page you asked for is not here.</p><a class="btn" href="./">Go to all apps</a></div>'
-    return page("Page not found — AppLand", "Page not found.", body, "404.html", extra_head='<base href="/">')
+def aliases(apps):
+    """Paths people (or old links) are likely to type, mapped to the real page. Keys: lower case, no '.html', no trailing '/'."""
+    m = {"/apps": "/#apps", "/trainers": "/#trainers", "/contact": "/#trainers", "/home": "/", "/index": "/"}
+    for a in apps:
+        s, page_ = a["slug"], "/" + a["slug"]
+        words = {s, a["code"], s.split("-")[0], norm(a["name"]).replace(" ", "-"), norm(a.get("short", a["name"])).replace(" ", "-")}
+        for w in words:
+            m["/" + w] = page_
+            for doc, target in (("privacy", f"/{s}-privacy"), ("privacy-policy", f"/{s}-privacy"),
+                                ("support", f"{page_}#support"), ("help", f"{page_}#support")):
+                m[f"/{w}/{doc}"] = target
+                m[f"/{doc}/{w}"] = target
+                m[f"/{w}-{doc}"] = target
+    m.pop("/" + "", None)
+    # no identity entries: a page that exists never reaches 404, and a self-redirect would loop
+    return {k: v for k, v in m.items() if k.strip("/") and k != v.split("#")[0]}
+
+
+def not_found(apps):
+    links = "".join(f'<li><a class="card" href="{a["slug"]}.html"><div class="cardband" style="background:{a["color"]}"><div class="hole"></div></div>'
+                    f'<div class="cardbody"><div class="cardhead"><img src="img/{a["slug"]}-icon.png" alt="" width="60" height="60"><h3>{esc(a["name"])}</h3></div>'
+                    f'<p class="aud">{esc(a["audience"])}</p></div></a></li>' for a in apps)
+    amap = json.dumps(aliases(apps), separators=(",", ":"))
+    # A known address goes to its page at once, keeping ?c= (letter token) and #part; anything else stays here.
+    script = ("<script>(function(){var m=" + amap + ";var p=location.pathname.toLowerCase().replace(/\\.html?$/,'').replace(/\\/+$/,'');"
+              "var t=m[p];if(!t)return;var h=t.indexOf('#'),base=h<0?t:t.slice(0,h),frag=h<0?location.hash:t.slice(h);"
+              "location.replace(base+location.search+frag);})();</script>")
+    body = f"""
+<section class="wrap" style="padding-top:3rem"><h1>This page is not here</h1>
+<p style="margin:1rem 0 1.75rem;max-width:40rem;font-size:1.2rem">The address may be mistyped or out of date. Every app is below; the studio page is one tap away.</p>
+<p style="margin-bottom:2rem"><a class="btn" href="./">Go to the AppLand home page</a></p>
+<ul class="cards">{links}</ul></section>
+"""
+    return page("Page not found — AppLand", "Page not found.", body, "404.html",
+                extra_head='<meta name="robots" content="noindex">\n' + script, base='<base href="/">')
 
 
 # ---------- checks ----------
@@ -411,7 +444,7 @@ def main():
     apps = [json.load(open(p, encoding="utf-8")) for p in glob.glob(os.path.join(ROOT, "apps", "*.json"))]
     apps.sort(key=lambda a: a["order"])
     check(apps)
-    files = {"index.html": index_page(apps), "404.html": not_found()}
+    files = {"index.html": index_page(apps), "404.html": not_found(apps)}
     for a in apps:
         files[f"{a['slug']}.html"] = app_page(a)
         files[f"{a['slug']}-privacy.html"] = privacy_page(a)

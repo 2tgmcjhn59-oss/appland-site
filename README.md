@@ -27,3 +27,11 @@ Inspection tags: each app is a tag in its own colour. Barlow and Barlow Semi Con
 Store buttons carry `ct=site-<code>` (App Store, provider token 129557527) and `utm_campaign=site-<code>` (Google Play).
 A letter can link to `https://appland.com.ua/<slug>?c=<token>`: a small inline script copies the token into both store buttons
 (`em-` → `utm_source=email`, `yt-` → youtube, `pr-` → press, `post-` → community). The site sets no cookies and loads nothing from other hosts.
+
+## 404 and short addresses
+
+`404.html` (no index) sends known addresses to the real page at once and keeps `?c=` and `#part`:
+`/forklift`, `/fc`, `/crane/`, `/<app>/privacy`, `/privacy/<app>`, `/<app>-support`, `/support/<app>`, `/trainers`, `/contact`.
+The map is built from `apps/*.json` (slug, code, first word, name, short name), so a new app gets its short addresses
+with no extra work. Any other address shows every app and a link home; nothing is redirected blindly.
+Store fields: Privacy Policy URL `https://appland.com.ua/<app>-privacy`, Support URL `https://appland.com.ua/<app>#support`.
