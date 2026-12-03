@@ -179,7 +179,7 @@ def page(title, desc, body, path, image=None, extra_head="", tail="", base=""):
 {extra_head}
 </head>
 <body>
-<div class="ua"><div class="wrap"><span class="ua-flag" aria-hidden="true"></span><strong>Stand with Ukraine</strong><a href="https://u24.gov.ua/">Support Ukraine via UNITED24</a></div></div>
+<aside class="ua" aria-label="Support Ukraine"><div class="wrap"><span class="ua-t"><span class="ua-flag" aria-hidden="true"></span>Stand with Ukraine</span> <a class="ua-l" href="https://u24.gov.ua/">Donate via UNITED24<span class="ua-arr" aria-hidden="true">›</span></a></div></aside>
 <header class="top"><div class="wrap"><a class="brand" href="./">{MARK}AppLand</a>
 <nav aria-label="Main"><a href="./#apps">Apps</a><a href="./#trainers">For trainers</a></nav></div></header>
 <main>
